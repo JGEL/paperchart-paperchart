@@ -1,4 +1,4 @@
-.PHONY: up down logs test lint format typecheck quality backend-quality frontend-quality precommit
+.PHONY: up down logs migrate test lint format typecheck quality backend-quality frontend-quality precommit
 
 up:
 	docker compose up --build
@@ -8,6 +8,9 @@ down:
 
 logs:
 	docker compose logs -f
+
+migrate:
+	docker compose exec backend alembic upgrade head
 
 test:
 	cd backend && python -m pytest

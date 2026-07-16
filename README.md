@@ -43,3 +43,8 @@ Open:
 - Sprint 6: publication-ready chart and export engine.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+
+## Paper upload API
+
+After starting the stack, apply migrations with `make migrate`. Upload a PDF with `POST /api/v1/papers` using a multipart field named `file`. Files are validated, hashed with SHA-256, stored in the persistent `paper_storage` volume, and recorded in PostgreSQL. Re-uploading identical content returns the existing record.

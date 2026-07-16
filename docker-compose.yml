@@ -30,8 +30,10 @@ services:
       DATABASE_URL: postgresql+psycopg://paperchart:paperchart@db:5432/paperchart
       REDIS_URL: redis://redis:6379/0
       CORS_ORIGINS: http://localhost:3000
+      PAPER_STORAGE_PATH: /data/papers
     volumes:
-      - ./backend/app:/app/app
+      - ./backend:/app
+      - paper_storage:/data/papers
     ports:
       - "8000:8000"
     depends_on:
@@ -56,3 +58,4 @@ services:
 volumes:
   postgres_data:
   redis_data:
+  paper_storage:

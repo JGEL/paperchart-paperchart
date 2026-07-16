@@ -1,3 +1,5 @@
+import PaperUpload from "../components/PaperUpload";
+
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 export default function Home() {
@@ -11,17 +13,17 @@ export default function Home() {
           while preserving a traceable link to their source.
         </p>
         <div className="actions">
-          <a className="primary" href={`${apiUrl}/docs`}>
-            Open API docs
+          <a className="primary" href="#upload-title">
+            Upload a paper
           </a>
-          <a
-            className="secondary"
-            href="https://github.com/JGEL/paperchart-paperchart"
-          >
-            View repository
+          <a className="secondary" href={`${apiUrl}/docs`}>
+            Open API docs
           </a>
         </div>
       </section>
+
+      <PaperUpload />
+
       <section className="grid" aria-label="Project principles">
         <article>
           <h2>Traceable</h2>

@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://paperchart:paperchart@db:5432/paperchart"
     redis_url: str = "redis://redis:6379/0"
     cors_origins: str = "http://localhost:3000"
+    paper_storage_path: str = "/data/papers"
+    max_upload_bytes: int = 50 * 1024 * 1024
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

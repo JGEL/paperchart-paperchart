@@ -8,9 +8,12 @@ version = "0.1.0"
 description = "PaperChart backend API"
 requires-python = ">=3.12"
 dependencies = [
+  "alembic>=1.14,<2.0",
   "fastapi>=0.115,<1.0",
   "uvicorn[standard]>=0.34,<1.0",
   "pydantic-settings>=2.7,<3.0",
+  "python-multipart>=0.0.20,<1.0",
+  "sqlalchemy>=2.0,<3.0",
   "psycopg[binary]>=3.2,<4.0",
   "redis>=5.2,<6.0",
 ]
@@ -51,6 +54,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["B008"]
 
 [tool.ruff.format]
 quote-style = "double"
