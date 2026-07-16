@@ -206,7 +206,63 @@ export default function PaperUpload() {
               <dt>SHA-256</dt>
               <dd title={paper.sha256}>{paper.sha256.slice(0, 20)}…</dd>
             </div>
+            <div>
+              <dt>Document type</dt>
+              <dd>{paper.document_type}</dd>
+            </div>
+            <div>
+              <dt>Pages</dt>
+              <dd>{paper.page_count ?? "Not detected"}</dd>
+            </div>
           </dl>
+          <section
+            className="metadata-review"
+            aria-label="Detected document metadata"
+          >
+            <div className="metadata-heading">
+              <div>
+                <p className="section-label">Metadata review</p>
+                <h4>{paper.title ?? "Title not detected"}</h4>
+              </div>
+              <span
+                className={`metadata-badge metadata-${paper.metadata_status}`}
+              >
+                {paper.metadata_status}
+              </span>
+            </div>
+            <dl className="metadata-grid">
+              <div>
+                <dt>Authors</dt>
+                <dd>
+                  {paper.authors.length
+                    ? paper.authors.join(", ")
+                    : "Not detected"}
+                </dd>
+              </div>
+              <div>
+                <dt>DOI</dt>
+                <dd>{paper.doi ?? "Not detected — normal for drafts"}</dd>
+              </div>
+              <div>
+                <dt>Journal</dt>
+                <dd>{paper.journal ?? "Not detected"}</dd>
+              </div>
+              <div>
+                <dt>Year</dt>
+                <dd>{paper.publication_year ?? "Not detected"}</dd>
+              </div>
+              <div>
+                <dt>Version</dt>
+                <dd>{paper.version_label ?? "Not detected"}</dd>
+              </div>
+              <div>
+                <dt>Title source</dt>
+                <dd>
+                  {String(paper.metadata_sources.title ?? "Not detected")}
+                </dd>
+              </div>
+            </dl>
+          </section>
         </article>
       ) : null}
     </section>

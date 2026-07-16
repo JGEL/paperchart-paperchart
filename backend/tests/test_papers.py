@@ -1,6 +1,7 @@
 from collections.abc import Generator
 from pathlib import Path
 
+import fitz
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -13,6 +14,15 @@ from app.main import app
 from app.repositories.paper import PaperRepository
 from app.services.paper import PaperService
 from app.storage.local import LocalPaperStorage
+
+
+def make_pdf(text: str = "Test paper") -> bytes:
+    document = fitz.open()
+    page = document.new_page()
+    page.insert_text((72, 72), text)
+    content = document.tobytes()
+    document.close()
+    return content
 
 
 @pytest.fixture
@@ -30,7 +40,7 @@ def client(tmp_path: Path) -> Generator[TestClient, None, None]:
             yield PaperService(
                 repository=PaperRepository(session),
                 storage=LocalPaperStorage(tmp_path / "papers"),
-                max_upload_bytes=1024,
+                max_upload_bytes=10 * 1024 * 1024,
             )
 
     app.dependency_overrides[get_paper_service] = override_service
@@ -40,22 +50,25 @@ def client(tmp_path: Path) -> Generator[TestClient, None, None]:
 
 
 def test_upload_pdf(client: TestClient) -> None:
+    content = make_pdf("Scientific draft")
+
     response = client.post(
         "/api/v1/papers",
-        files={"file": ("study.pdf", b"%PDF-1.7\nminimal", "application/pdf")},
+        files={"file": ("study.pdf", content, "application/pdf")},
     )
 
     assert response.status_code == 201
     payload = response.json()
     assert payload["original_filename"] == "study.pdf"
     assert payload["mime_type"] == "application/pdf"
-    assert payload["size_bytes"] == 16
-    assert payload["status"] == "uploaded"
+    assert payload["size_bytes"] == len(content)
+    assert payload["status"] == "parsed"
     assert len(payload["sha256"]) == 64
 
 
 def test_duplicate_pdf_returns_existing_record(client: TestClient) -> None:
-    files = {"file": ("study.pdf", b"%PDF-1.7\nminimal", "application/pdf")}
+    content = make_pdf("Duplicate sicntific draft")
+    files = {"file": ("study.pdf", content, "application/pdf")}
     first = client.post("/api/v1/papers", files=files)
     second = client.post("/api/v1/papers", files=files)
 
