@@ -9,7 +9,8 @@ settings = get_settings()
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
-    description="Open-source API for extracting scientific results and generating reproducible charts.",
+    description="Open-source API for extracting scientific results"
+    " and generating reproducible charts.",
 )
 
 app.add_middleware(
