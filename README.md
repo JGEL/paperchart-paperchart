@@ -1,50 +1,151 @@
 # PaperChart
 
-PaperChart is an open-source platform for turning scientific results into traceable, reproducible charts.
+> **Turn CSV files into beautiful publication-ready charts.**
 
-## Current status
+PaperChart is a lightweight, open-source web application that transforms CSV tables into high-quality charts in just a few clicks.
 
-Sprint 0 foundation: FastAPI backend, Next.js frontend, PostgreSQL, Redis, Docker Compose, and CI.
+Designed for researchers, teachers, students and professionals who need clear, customizable figures without relying on spreadsheets or complex statistical software.
 
-## Run on Ubuntu 24.04
+---
+
+## Features
+
+- 📄 Import CSV files
+- 👀 Instant data preview
+- 📊 Bar charts
+- 📈 Line charts
+- 🔵 Scatter plots
+- 📚 Multiple Y series
+- 🎨 Custom colors for every series
+- 🖼 Export as SVG (vector)
+- 📷 Export as PNG (high resolution)
+- 🐳 Docker-based deployment
+
+---
+
+## Screenshots
+
+*Screenshots will be added soon.*
+
+---
+
+## Technology Stack
+
+### Backend
+
+- FastAPI
+- pandas
+
+### Frontend
+
+- Next.js
+- TypeScript
+- Recharts
+
+### Infrastructure
+
+- Docker
+- Docker Compose
+
+---
+
+## Installation
+
+Clone the repository:
 
 ```bash
-sudo apt update
-sudo apt install -y git docker.io docker-compose-v2
-sudo usermod -aG docker "$USER"
-newgrp docker
+git clone https://github.com/YOUR_USERNAME/paperchart.git
+cd paperchart
+```
 
-git clone https://github.com/JGEL/paperchart-paperchart.git
-cd paperchart-paperchart
+Start the application:
+
+```bash
 docker compose up --build
 ```
 
 Open:
 
-- Frontend: http://localhost:3000
-- API: http://localhost:8000
-- API documentation: http://localhost:8000/docs
-- Health check: http://localhost:8000/api/v1/health
+Frontend
 
-## Principles
+```
+http://localhost:3000
+```
 
-1. Every extracted value must remain traceable to its source.
-2. AI-assisted values must be reviewable before use.
-3. Transformations and figures must be reproducible.
-4. Core workflows should not depend on a single AI provider.
+Backend API
+
+```
+http://localhost:8000
+```
+
+---
+
+## How it works
+
+1. Upload a CSV file.
+2. Preview the imported table.
+3. Select the X axis.
+4. Select one or more Y columns.
+5. Choose the chart type.
+6. Customize the colors.
+7. Export the chart as SVG or PNG.
+
+---
+
+## Why PaperChart?
+
+Many existing tools are powerful but often require complex interfaces or spreadsheet software.
+
+PaperChart focuses on a single goal:
+
+> **Load a CSV. Create a beautiful chart. Export it.**
+
+Nothing more.
+
+Nothing less.
+
+---
 
 ## Roadmap
 
-- Sprint 1: PDF upload, hashing, metadata, and storage.
-- Sprint 2: text, table, image, and caption extraction.
-- Sprint 3: common scientific-results data model.
-- Sprint 4: provider-neutral AI extraction.
-- Sprint 5: visual validation editor.
-- Sprint 6: publication-ready chart and export engine.
+### Version 0.2
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- Improved user interface
+- Sidebar layout
+- Better responsive design
 
+### Version 0.3
 
-## Paper upload API
+- Fonts and themes
+- Grid customization
+- Better chart styling
 
-After starting the stack, apply migrations with `make migrate`. Upload a PDF with `POST /api/v1/papers` using a multipart field named `file`. Files are validated, hashed with SHA-256, stored in the persistent `paper_storage` volume, and recorded in PostgreSQL. Re-uploading identical content returns the existing record.
+### Version 0.4
+
+- PDF export
+- Publication presets
+- Additional chart types
+
+---
+
+## Contributing
+
+Contributions, bug reports and feature requests are welcome.
+
+Feel free to open an Issue or submit a Pull Request.
+
+---
+
+## License
+
+MIT License.
+
+---
+
+## Project Status
+
+🚧 Active development
+
+Current release:
+
+**v0.1**
