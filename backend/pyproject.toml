@@ -16,7 +16,7 @@ dependencies = [
   "sqlalchemy>=2.0,<3.0",
   "psycopg[binary]>=3.2,<4.0",
   "pymupdf>=1.25,<2.0",
-  "redis>=5.2,<6.0",
+  "redis>=5.2,<9.0",
   "pandas>=2.2,<3.0",
 ]
 
