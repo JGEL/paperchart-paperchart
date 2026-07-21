@@ -1,4 +1,4 @@
-import PaperUpload from "../components/PaperUpload";
+import CsvUpload from "../components/CsvUpload";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -22,7 +22,7 @@ export default function Home() {
         </div>
       </section>
 
-      <PaperUpload />
+      <CsvUpload />
 
       <section className="grid" aria-label="Project principles">
         <article>
